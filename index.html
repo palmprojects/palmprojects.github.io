@@ -391,6 +391,7 @@ const PD={"97":{"loc":"Positioned on the Middle Ring Road and connected seamless
 const q=s=>document.querySelector(s);
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CDN="https://assets-us-01.kc-usercontent.com/4ebdfa77-20fc-0050-ef4c-ef193bceaeb5/";
+const IU=p=>(/^https?:/.test(p)?p.replace(":443","").split("?")[0]:CDN+p)+"?w=1100&fm=jpg&q=72";
 const T={loc:["Location","الموقع"],near:["Nearby","قريب من"],hl:["Highlights and amenities","المميزات والخدمات"],ty:["Home types","أنواع الوحدات"],ask:["Ask about this project on WhatsApp","اسأل عن المشروع على واتساب"],sl:["Get my shortlist","ابعتلي الترشيحات"],src:["Project details and photos: Palm Hills Developments. Units, prices and payment plans come from today's availability and are confirmed by the sales team at booking.","بيانات وصور المشروع من بالم هيلز للتعمير. الوحدات والأسعار وخطط السداد من الإتاحة الحالية ويأكدها فريق المبيعات عند الحجز."],beds:["bedrooms","غرف"]};
 const ar=()=>document.body.classList.contains("ar");
 const L=k=>T[k][ar()?1:0];
@@ -403,11 +404,11 @@ const areaE=card.querySelector(".loc .e").textContent, areaA=card.querySelector(
 const chip=card.querySelector(".chip").innerHTML;
 const blurb=card.querySelector(".pb p:last-of-type").innerHTML;
 const mainImg=(card.querySelector(".im").style.backgroundImage.match(/url\(["']?([^"')]+)/)||[])[1];
-const imgs=[mainImg,...(d.gal||[]).map(p=>CDN+p+"?w=1100&fm=jpg&q=72"),...(d.ex||[]).filter(e=>e[2]).map(e=>CDN+e[2]+"?w=1100&fm=jpg&q=72")].filter(Boolean);
+const imgs=[mainImg,...(d.gal||[]).map(IU),...(d.ex||[]).filter(e=>e[2]).map(e=>IU(e[2]))].filter(Boolean);
 const uniq=[...new Set(imgs)].slice(0,6);
 const types=(d.zones||[]).filter(z=>z&&!/^phase/i.test(z)&&!/^(palm gardens)$/i.test(z));
 const msg=(ar()?"مرحباً، عايز أعرف تفاصيل ووحدات متاحة في ":"Hi, I'd like details and available units in ")+name+" (Palm Projects AI)";
-let h=`<div class="gal n${uniq.length}">${uniq.map((s,i)=>`<img src="${esc(s)}" alt="${esc(name)} ${i+1}" loading="lazy">`).join("")}</div><div class="bd">`;
+let h=`<div class="gal n${uniq.length}">${uniq.map((s,i)=>`<img src="${esc(s)}" alt="${esc(name)} ${i+1}" loading="lazy" onerror="this.remove()">`).join("")}</div><div class="bd">`;
 h+=`<div><span class="chip" style="position:static;display:inline-block;margin-bottom:10px">${chip}</span><h3 id="pd-t">${esc(name)}</h3><p class="loc" style="margin-top:6px">${esc(ar()?areaA:areaE)}</p><p style="margin-top:10px;font-size:17px">${blurb}</p></div>`;
 if(d.loc||(d.lm&&d.lm.length))h+=`<div><h4>${L("loc")}</h4>${d.loc?`<p>${esc(d.loc)}</p>`:""}${d.lm&&d.lm.length?`<div class="lm">${d.lm.map(l=>`<span>${esc(l[0])}${l[1]?" · "+esc(l[1]):""}</span>`).join("")}</div>`:""}</div>`;
 if(d.ex&&d.ex.length)h+=`<div><h4>${L("hl")}</h4><div class="hl">${d.ex.map(e=>`<div><b>${esc(e[0])}</b>${e[1]?`<p>${esc(e[1])}</p>`:""}</div>`).join("")}</div></div>`;
