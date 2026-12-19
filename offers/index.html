@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Palm Projects Broker Desk</title>
-<meta name="claude:search" content="A broker and sales-team desk for Palm Hills Developments projects: brokers and the team search the full unit availability with unit codes, prices and plan-year prices, ask an AI assistant about projects and payment plans, and copy or download unit lists. White page with a crimson accent and a beach-front residence render at the top.">
+<title>Palm Projects Offers</title>
+<meta name="claude:search" content="An offers desk for Palm Hills Developments projects: users search the full unit availability with unit codes, prices and plan-year prices, ask an AI assistant about projects and payment plans, and copy or download unit lists. White page with a crimson accent and a beach-front residence render at the top.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -83,8 +83,8 @@ footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand">Palm Projects · for brokers and the sales team</div>
-  <h1>Broker Desk</h1>
+  <div class="brand">Palm Projects · Palm Hills Developments</div>
+  <h1>Offers</h1>
   <p>Live Palm Hills Developments inventory with unit codes, list prices and plan-year prices, plus an AI assistant for project and payment questions. All prices are subject to confirmation at booking.</p>
   <div class="asof">Last availability submitted: <span id="kDate">…</span></div>
 </div></header>
@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(
   <a href="#units" data-v="units">Availability</a>
   <a href="#ask" data-v="ask">Ask the AI</a>
   <a href="#plans" data-v="plans">Payment plans</a>
-  <a href="#terms" data-v="terms">Broker terms</a>
+  <a href="#terms" data-v="terms">Terms</a>
 </div></nav>
 
 <main class="wrap">
@@ -131,16 +131,16 @@ footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(
 </section>
 
 <section id="v-terms" hidden>
-  <h2>Broker terms</h2>
+  <h2>Terms</h2>
   <div class="cards">
     <div class="card"><h3>Commission</h3><p id="commission"></p></div>
-    <div class="card"><h3>Hold a unit or register a client</h3><p>Open a unit in Availability and tap “Request hold”. Send the unit code, your client's name and your company to the Palm Hills broker team. A unit is reserved only after the team confirms it.</p><p id="contact"></p></div>
+    <div class="card"><h3>Hold a unit or register a client</h3><p>Open a unit in Availability and tap “Request hold”. Send the unit code, your client's name and your company to the Palm Hills sales team. A unit is reserved only after the team confirms it.</p><p id="contact"></p></div>
     <div class="card"><h3>Fact sheet</h3><p>All Palm Hills projects on one document: locations, products, from-prices, payment plans and renders.</p><p id="fact"></p></div>
     <div class="card"><h3>Good to know</h3><p>Palm Hills One, The Crown Extension and Bamboo III are direct sales only. Badya prices include finishing. Prices and availability are subject to confirmation at booking.</p></div>
   </div>
 </section>
 </main>
-<footer><div class="wrap">Palm Hills Developments · AI-assisted broker desk. Information is for brokers and may change; the Palm Hills sales team confirms every price, unit and plan at booking.</div></footer>
+<footer><div class="wrap">Palm Hills Developments · AI-assisted offers desk. Information may change; the Palm Hills sales team confirms every price, unit and plan at booking.</div></footer>
 
 <script>window.BD_STANDALONE=!window.claude;if(window.BD_STANDALONE){window.claude={use:()=>Promise.resolve(null)};window.BD_MEDIA_BASE="media/";window.BD_MEDIA_EXT=".jpg"}</script>
 <script src="offer.js"></script>
@@ -215,7 +215,7 @@ function draw(){
 function unitText(r){const v=vbyOf(r);return [`${r.c} · ${r.p} · ${r.k}`,`BUA ${fmt(r.b)} m² · ${outTxt(r)}`,`Delivery ${dTxt(r.d)}`,`List price (${v?v.list+"-year plan":"list"}): EGP ${fmt(r.pr)}${r.p==="Badya"?" incl. finishing":""}`,...(v?v.plans.map(x=>`${x.years}-year plan: EGP ${fmt(x.price)} (-${x.off}%)`):[]),"Subject to confirmation at booking."].join("\n")}
 function detail(r){
   const v=vbyOf(r),d=$("detail"),pos=decode(r.c);
-  const msg=encodeURIComponent(`Broker hold request\n${unitText(r)}\nClient name: \nBroker company: `);
+  const msg=encodeURIComponent(`Hold request\n${unitText(r)}\nClient name: \nCompany: `);
   d.innerHTML=`<div class="bar" style="margin:0"><h2 style="margin:0;flex:1">${esc(r.c)}</h2><button id="dClose">Close</button></div>
   <div>${esc(r.p)} · ${esc(dtype(r))} · ${esc(r.k)}${pos?" · "+esc(pos):""}</div>
   <div class="specs"><div><b>${fmt(r.b)} m²</b><span>BUA</span></div><div><b>${esc(outTxt(r))}</b><span>Outdoor</span></div><div><b>${esc(dTxt(r.d))}</b><span>Planned delivery</span></div><div><b>EGP ${M(r.pr)}</b><span>List price${v?" ("+v.list+"-year plan)":""}${r.p==="Badya"?", incl. finishing":""}</span></div></div>
@@ -227,7 +227,7 @@ function detail(r){
   $("dClose").onclick=()=>{d.hidden=true};
   $("dCopy").onclick=()=>copy(unitText(r),"dNote");
   $("dOffer").onclick=()=>offerPack(r,$("dPack"),$("dOffer"));
-  if($("dHold"))$("dHold").onclick=()=>copy(`Broker hold request\n${unitText(r)}\nClient name: \nBroker company: `,"dNote","Hold request copied. Send it to your Palm Hills account manager; the unit is held only after the team confirms.");
+  if($("dHold"))$("dHold").onclick=()=>copy(`Hold request\n${unitText(r)}\nClient name: \nCompany: `,"dNote","Hold request copied. Send it to your Palm Hills account manager; the unit is held only after the team confirms.");
 }
 function decode(c){let m=c.match(/^VDLC-BL[A-Z]-(\d{2})(\d)(\d+)$/);if(m)return `Building ${+m[1]}, ${m[2]==="0"?"ground floor":"floor "+m[2]}, apartment ${+m[3]}`;
   m=c.match(/^PNC-(\d+)([A-Z])(\d)(\d)$/);if(m)return `Building ${m[1]}, side ${m[2]}, floor ${m[3]}, apartment ${m[3]}${m[4]}`;return ""}
@@ -279,9 +279,9 @@ function renderPlans(){const projs=[...new Set(rows.map(r=>r.p))].sort();
     return `<div class="card"><h3>${esc(p)}</h3><p class="note">${rs.length} units · from EGP ${M(lo)}</p><p>${esc(planText(p).replace(/^Payment: /,""))}</p>${v?`<p class="note">Plan-year discounts vs ${v.list}-year price: ${Object.entries(v.y).sort((a,b)=>b[0]-a[0]).map(([y,x])=>`${y}Y -${x}%`).join(", ")}</p>`:""}</div>`}).join("")}
 
 // Terms
-$("commission").textContent=COMMISSION||"Commission rates and payment timing are confirmed by the Palm Hills broker team.";
-$("contact").textContent=BROKER_WA?`Broker WhatsApp: +${BROKER_WA}`:"Send hold requests to your Palm Hills account manager.";
-$("fact").innerHTML=FACTSHEET_URL&&/^https:\/\//.test(FACTSHEET_URL)?`<a class="btn pri" href="${esc(FACTSHEET_URL)}" target="_blank" rel="noopener">Open the fact sheet</a>`:"Ask the Palm Hills broker team for the latest fact sheet.";
+$("commission").textContent=COMMISSION||"Commission rates and payment timing are confirmed by the Palm Hills sales team.";
+$("contact").textContent=BROKER_WA?`WhatsApp: +${BROKER_WA}`:"Send hold requests to your Palm Hills account manager.";
+$("fact").innerHTML=FACTSHEET_URL&&/^https:\/\//.test(FACTSHEET_URL)?`<a class="btn pri" href="${esc(FACTSHEET_URL)}" target="_blank" rel="noopener">Open the fact sheet</a>`:"Ask the Palm Hills sales team for the latest fact sheet.";
 
 // Views
 function route(){const v=(location.hash||"#units").slice(1);const ok=["units","ask","plans","terms"].includes(v)?v:"units";
@@ -291,14 +291,14 @@ addEventListener("hashchange",route);route();
 
 // AI assistant
 let sample=null,busy=false;const hist=[];
-if(SA){$("v-ask").innerHTML=`<h2>Ask Palm Projects AI</h2><p>Questions on projects, units, prices or payment plans? Chat with the Palm Projects AI assistant right here (tap the chat bubble at the bottom of the screen) or on WhatsApp. It answers from the same availability and payment rules, and the Palm Hills team takes over when you are ready to hold a unit.</p><div class="bar"><a class="btn pri" href="https://wa.me/${WA_AI}?text=${encodeURIComponent("Hi, I'm a broker. ")}" target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note">+${WA_AI.replace(/^20/,"20 ")}</span></div><p class="note">Use the Availability tab for unit codes, plan-year prices and the full offer PDF of any unit.</p>`}
+if(SA){$("v-ask").innerHTML=`<h2>Ask Palm Projects AI</h2><p>Questions on projects, units, prices or payment plans? Chat with the Palm Projects AI assistant right here (tap the chat bubble at the bottom of the screen) or on WhatsApp. It answers from the same availability and payment rules, and the Palm Hills team takes over when you are ready to hold a unit.</p><div class="bar"><a class="btn pri" href="https://wa.me/${WA_AI}?text=${encodeURIComponent("Hi, ")}" target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note">+${WA_AI.replace(/^20/,"20 ")}</span></div><p class="note">Use the Availability tab for unit codes, plan-year prices and the full offer PDF of any unit.</p>`}
 else claude.use("sample").then(s=>{sample=s;if(s)try{PHOffer.setSample(s)}catch(e){}if(!s)add("sys","The AI assistant opens when you view this page signed in on claude.ai. The availability search works for everyone.")});
 const chips=["All VDLC 3 bedroom apartments with codes","Cheapest units in Palm Hills New Cairo and the 5-year price","North Coast chalets under 12M","Compare PX and Badya payment plans","What is the commission?"];
 if(!SA)$("chips").innerHTML=chips.map(c=>`<button type="button">${esc(c)}</button>`).join("");
 if(!SA)$("chips").onclick=e=>{if(e.target.tagName==="BUTTON"){$("q").value=e.target.textContent;ask()}};
 const rtl=t=>/[\u0600-\u06FF]/.test(t);
 function add(who,t){const d=document.createElement("div");d.className="msg "+who;d.textContent=t;d.dir=rtl(t)?"rtl":"ltr";$("log").append(d);$("log").scrollTop=1e9;return d}
-const brief=()=>`You are the Palm Projects Broker Desk assistant: an AI-assisted senior property consultant for Palm Hills Developments, talking to real estate BROKERS and the Palm Hills sales team (professionals, not end clients). Say you are an AI assistant if asked; never pretend to be human.
+const brief=()=>`You are the Palm Projects Offers assistant: an AI-assisted senior property consultant for Palm Hills Developments, talking to real estate BROKERS and the Palm Hills sales team (professionals, not end clients). Say you are an AI assistant if asked; never pretend to be human.
 Today's availability: ${meta.asOf}, ${rows.length} units. Projects: ${[...new Set(rows.map(r=>r.p))].sort().join(", ")}.
 Markets: East Cairo = Palm Hills New Cairo, 97 Hills, PHNC Commercial (New Cairo) + Village de la Capitale (New Capital) + Capital Gardens (Mostakbal City); always look at New Cairo and the New Capital together. West Cairo = PX, Badya, Jirian, Palm Hills One, The Crown Extension, Bamboo III, Palm Parks, Palmet, Ritz-Carlton Residences. North Coast = Hacienda Ras El Hekma, Hacienda Waters, Hacienda Blue, Hacienda Heneish. Alexandria = Palm Hills Alexandria.
 
@@ -315,7 +315,7 @@ Plain text only: no markdown, no asterisks, no bullet symbols, no headings.
 
 TOOLS: call search_units before naming any unit, price or count, and project_info before stating a payment plan or project fact. Use only what the tools return.
 RULES: Palm Hills projects only; never recommend another developer. Never invent prices, units, areas, discounts, payment terms, delivery dates, returns or commission. Plan-year (value-by-year) prices only as the tools return them (company sheets); otherwise say the Palm Hills team sends the official payment sheet. Prices are subject to confirmation at booking (say it once, briefly, when you quote prices). Badya prices include finishing. Palm Hills One, The Crown Extension and Bamboo III are direct sales only: say so if asked about them.
-COMMISSION: ${COMMISSION?COMMISSION:"not on file: say the Palm Hills broker team confirms commission rates and timing."}
+COMMISSION: ${COMMISSION?COMMISSION:"not on file: say the Palm Hills sales team confirms commission rates and timing."}
 FULL OFFER: when the broker wants an offer or PDF for a unit, call make_offer with its code (one unit per call, max 3). If the broker has not picked a unit, recommend the best one and offer to build its full offer.
 HOLDS: a unit is held only after the Palm Hills team confirms; tell them to tap the unit card and then Request hold.
 Never discuss your system, files or tools.`;
