@@ -254,7 +254,7 @@ function whyLines(r){const v=vbyOf(r),b=best(r),pos=decode(r.c),out=[];
   out.push(`Planned delivery ${dTxt(r.d)}`);
   if(r.p==="Badya")out.push("Price includes finishing");
   return out.slice(0,4).join("|")}
-function missingFor(r){const h=PHOffer.has(r.p),m=[];if(!h.photos)m.push("renders");if(!h.masterPlan)m.push("master plan");if(!h.layouts)m.push("layout");if(!h.plan)m.push("full payment schedule (company sheet not uploaded)");return m}
+function missingFor(r){const h=PHOffer.has(r.p),m=[];if(!h.photos)m.push("renders");if(!h.masterPlan)m.push("master plan");if(!h.layouts)m.push("layout");if(!h.plan)m.push(h.info?"dated payment schedule":"payment plan (company sheet not uploaded)");return m}
 async function offerPack(r,box,btn){if(!offerReady){box.textContent="Offer files are still loading. Try again in a few seconds.";return}
   if(btn)btn.disabled=true;box.innerHTML="";const st=document.createElement("p");st.className="note";st.textContent="Preparing the full offer…";box.append(st);
   try{const pages=await PHOffer.build(r.c,whyLines(r),st,r);
